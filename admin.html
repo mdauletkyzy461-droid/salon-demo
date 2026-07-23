@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="kk">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Shyrai Toktash — Админ панель</title>
+
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+
+    <!-- АДМИН ПАНЕЛЬ БАСТАЛУЫ -->
+
+    <div class="admin-layout">
+
+        <!-- СОЛ ЖАҚ МӘЗІР -->
+
+        <aside class="admin-sidebar">
+
+            <a href="index.html" class="admin-logo">
+
+                <span class="admin-logo-circle">
+                    ST
+                </span>
+
+                <div>
+
+                    <strong>
+                        SHYRAI TOKTASH
+                    </strong>
+
+                    <small>
+                        Admin panel
+                    </small>
+
+                </div>
+
+            </a>
+
+
+            <nav class="admin-navigation">
+
+                <button
+                    type="button"
+                    class="admin-nav-button active"
+                >
+                    <span>▦</span>
+                    Жазылулар
+                </button>
+
+                <a href="index.html">
+
+                    <span>⌂</span>
+                    Сайтқа өту
+
+
+                </a>
+<button
+    type="button"
+    id="adminLogoutButton"
+    class="admin-logout-button"
+>
+    <span>⇥</span>
+    Аккаунттан шығу
+</button>
+            </nav>
+
+        </aside>
+
+
+        <!-- ОҢ ЖАҚ НЕГІЗГІ БӨЛІМ -->
+
+        <main class="admin-main">
+
+            <header class="admin-header">
+
+                <div>
+
+                    <p>
+                        Басқару панелі
+                    </p>
+
+                    <h1>
+                        Клиенттердің жазылулары
+                    </h1>
+
+                </div>
+
+
+                <div class="admin-header-actions">
+
+                    <span class="admin-date" id="adminDate">
+                        —
+                    </span>
+
+                    <button
+                        type="button"
+                        id="refreshBookings"
+                        class="refresh-button"
+                    >
+                        ↻ Жаңарту
+                    </button>
+
+                </div>
+
+            </header>
+            <!-- СТАТИСТИКА БӨЛІМІ -->
+
+<section class="admin-stats">
+
+    <article class="stat-card">
+
+        <div class="stat-icon">
+            ◈
+        </div>
+
+        <div>
+
+            <p>
+                Барлық жазылу
+            </p>
+
+            <strong id="totalBookings">
+                0
+            </strong>
+
+        </div>
+
+    </article>
+
+
+    <article class="stat-card">
+
+        <div class="stat-icon">
+            ✦
+        </div>
+
+        <div>
+
+            <p>
+                Жаңа жазылу
+            </p>
+
+            <strong id="newBookings">
+                0
+            </strong>
+
+        </div>
+
+    </article>
+
+
+    <article class="stat-card">
+
+        <div class="stat-icon">
+            ✓
+        </div>
+
+        <div>
+
+            <p>
+                Расталған
+            </p>
+
+            <strong id="confirmedBookings">
+                0
+            </strong>
+
+        </div>
+
+    </article>
+
+
+    <article class="stat-card">
+
+        <div class="stat-icon">
+            ×
+        </div>
+
+        <div>
+
+            <p>
+                Бас тартылған
+            </p>
+
+            <strong id="cancelledBookings">
+                0
+            </strong>
+
+        </div>
+
+    </article>
+
+</section>
+
+
+<!-- ІЗДЕУ ЖӘНЕ СҮЗГІЛЕР -->
+
+<section class="admin-tools">
+
+    <div class="search-box">
+
+        <label for="bookingSearch">
+            Клиентті іздеу
+        </label>
+
+        <input
+            type="search"
+            id="bookingSearch"
+            placeholder="Аты немесе телефон нөмірі"
+        >
+
+    </div>
+
+
+    <div class="filter-box">
+
+        <label for="statusFilter">
+            Мәртебесі
+        </label>
+
+        <select id="statusFilter">
+
+            <option value="all">
+                Барлығы
+            </option>
+
+            <option value="new">
+                Жаңа
+            </option>
+
+            <option value="confirmed">
+                Расталған
+            </option>
+
+            <option value="completed">
+                Аяқталған
+            </option>
+
+            <option value="cancelled">
+                Бас тартылған
+            </option>
+
+        </select>
+
+    </div>
+
+
+    <div class="filter-box">
+
+        <label for="dateFilter">
+            Күні
+        </label>
+
+        <input
+            type="date"
+            id="dateFilter"
+        >
+
+    </div>
+
+
+    <button
+        type="button"
+        id="clearFilters"
+        class="clear-filters-button"
+    >
+        Сүзгіні тазалау
+    </button>
+    <button
+    type="button"
+    id="resetDemoBookings"
+    class="reset-demo-button"
+>
+    Демо жазылуларды қайтару
+</button>
+
+</section>
+<!-- ЖАЗЫЛУЛАР ТІЗІМІ -->
+
+<section class="bookings-section">
+
+    <div class="bookings-section-header">
+
+        <div>
+
+            <p>
+                Жазылулар тізімі
+            </p>
+
+            <h2>
+                Клиенттердің өтініштері
+            </h2>
+
+        </div>
+
+        <span id="visibleBookingsCount">
+            0 жазылу
+        </span>
+
+    </div>
+
+
+    <div class="bookings-table-wrapper">
+
+        <table class="bookings-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>
+                        Клиент
+                    </th>
+
+                    <th>
+                        Қызмет
+                    </th>
+
+                    <th>
+                        Шебер
+                    </th>
+
+                    <th>
+                        Күні мен уақыты
+                    </th>
+
+                    <th>
+                        Мәртебесі
+                    </th>
+
+                    <th>
+                        Әрекет
+                    </th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="bookingsTableBody">
+
+                <!-- Жазылулар JavaScript арқылы шығады -->
+
+            </tbody>
+
+        </table>
+
+
+        <!-- ЖАЗЫЛУ БОЛМАҒАНДА ШЫҒАТЫН БӨЛІМ -->
+
+        <div class="empty-bookings" id="emptyBookings">
+
+            <div class="empty-bookings-icon">
+                ◇
+            </div>
+
+            <h3>
+                Әзірге жазылулар жоқ
+            </h3>
+
+            <p>
+                Клиент сайттағы форманы толтырған кезде,
+                жазылу осы жерде пайда болады.
+            </p>
+
+            <a href="index.html">
+                Сайтқа өту
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- ЖАЗЫЛУ ТУРАЛЫ ТОЛЫҚ АҚПАРАТ ТЕРЕЗЕСІ -->
+
+<div class="booking-modal" id="bookingModal">
+
+    <div class="booking-modal-content">
+
+        <button
+            type="button"
+            class="modal-close-button"
+            id="closeBookingModal"
+            aria-label="Терезені жабу"
+        >
+            ×
+        </button>
+
+
+        <div class="modal-header">
+
+            <p>
+                Жазылу мәліметтері
+            </p>
+
+            <h2 id="modalClientName">
+                Клиент
+            </h2>
+
+        </div>
+
+
+        <div class="modal-details">
+
+            <div class="modal-detail-item">
+
+                <span>
+                    Телефон нөмірі
+                </span>
+
+                <strong id="modalClientPhone">
+                    —
+                </strong>
+
+            </div>
+
+
+            <div class="modal-detail-item">
+
+                <span>
+                    Қызмет
+                </span>
+
+                <strong id="modalService">
+                    —
+                </strong>
+
+            </div>
+
+
+            <div class="modal-detail-item">
+
+                <span>
+                    Шебер
+                </span>
+
+                <strong id="modalMaster">
+                    —
+                </strong>
+
+            </div>
+
+
+            <div class="modal-detail-item">
+
+                <span>
+                    Күні
+                </span>
+
+                <strong id="modalDate">
+                    —
+                </strong>
+
+            </div>
+
+
+            <div class="modal-detail-item">
+
+                <span>
+                    Уақыты
+                </span>
+
+                <strong id="modalTime">
+                    —
+                </strong>
+
+            </div>
+
+
+            <div class="modal-detail-item full-width">
+
+                <span>
+                    Клиенттің пікірі
+                </span>
+
+                <strong id="modalComment">
+                    Пікір қалдырылмаған
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <div class="modal-status">
+
+            <label for="modalStatusSelect">
+                Жазылу мәртебесі
+            </label>
+
+            <select id="modalStatusSelect">
+
+                <option value="new">
+                    Жаңа
+                </option>
+
+                <option value="confirmed">
+                    Расталған
+                </option>
+
+                <option value="completed">
+                    Аяқталған
+                </option>
+
+                <option value="cancelled">
+                    Бас тартылған
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <div class="modal-actions">
+
+            <button
+                type="button"
+                class="save-status-button"
+                id="saveBookingStatus"
+            >
+                Өзгерісті сақтау
+            </button>
+
+            <button
+                type="button"
+                class="delete-booking-button"
+                id="deleteBooking"
+            >
+                Жазылуды өшіру
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- JAVASCRIPT ФАЙЛЫ -->
+
+<script src="admin.js"></script>
+
+</main>
+
+</div>
+
+</body>
+</html>

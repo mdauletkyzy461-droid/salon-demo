@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="kk">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Shyrai Toktash — Админге кіру</title>
+
+    <link rel="stylesheet" href="login.css">
+</head>
+
+<body>
+
+    <main class="login-page">
+
+        <section class="login-card">
+
+            <a href="index.html" class="login-logo">
+
+                <span>
+                    ST
+                </span>
+
+                <div>
+
+                    <strong>
+                        SHYRAI TOKTASH
+                    </strong>
+
+                    <small>
+                        BEAUTY SALON
+                    </small>
+
+                </div>
+
+            </a>
+
+
+            <div class="login-title">
+
+                <p>
+                    ADMIN PANEL
+                </p>
+
+                <h1>
+                    Басқару панеліне кіру
+                </h1>
+
+                <span>
+                    Логин мен құпиясөзді енгізіңіз
+                </span>
+
+            </div>
+
+
+            <form
+                class="login-form"
+                id="adminLoginForm"
+            >
+
+                <div class="login-form-group">
+
+                    <label for="adminLogin">
+                        Логин
+                    </label>
+
+                    <input
+                        type="text"
+                        id="adminLogin"
+                        placeholder="Логинді енгізіңіз"
+                        autocomplete="username"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="login-form-group">
+
+                    <label for="adminPassword">
+                        Құпиясөз
+                    </label>
+
+                    <div class="password-wrapper">
+
+                        <input
+                            type="password"
+                            id="adminPassword"
+                            placeholder="Құпиясөзді енгізіңіз"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            id="showPasswordButton"
+                            aria-label="Құпиясөзді көрсету"
+                        >
+                            ◉
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <p
+                    class="login-error"
+                    id="loginError"
+                >
+                    Логин немесе құпиясөз қате
+                </p>
+
+
+                <button
+                    type="submit"
+                    class="login-submit-button"
+                >
+                    Кіру
+                </button>
+
+            </form>
+
+
+            <a
+                href="index.html"
+                class="back-to-site"
+            >
+                ← Сайтқа қайту
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <script src="login.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,477 @@
+/* =========================================
+   НЕГІЗГІ БАПТАУЛАР
+========================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap");
+
+:root {
+    --main-color: #6f1720;
+    --dark-color: #3f0d13;
+    --light-color: #fff8f2;
+    --cream-color: #f6e9de;
+    --gold-color: #c99a5b;
+    --white-color: #ffffff;
+    --text-color: #2d2323;
+    --gray-color: #766b6b;
+    --border-color: rgba(111, 23, 32, 0.16);
+
+    --title-font: "Cormorant Garamond", serif;
+    --main-font: "Montserrat", sans-serif;
+
+    --transition: 0.3s ease;
+}
+
+
+/* =========================================
+   БАРЛЫҚ ЭЛЕМЕНТТЕР
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+    min-height: 100vh;
+
+    background:
+        linear-gradient(
+            rgba(63, 13, 19, 0.88),
+            rgba(63, 13, 19, 0.92)
+        ),
+        url("images/login-bg.jpg") center / cover no-repeat;
+
+    color: var(--text-color);
+
+    font-family: var(--main-font);
+    line-height: 1.6;
+}
+
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+
+button,
+input {
+    font: inherit;
+}
+
+
+button {
+    border: none;
+    cursor: pointer;
+}
+
+
+/* =========================================
+   КІРУ БЕТІ
+========================================= */
+
+.login-page {
+    position: relative;
+
+    min-height: 100vh;
+    padding: 40px 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+.login-page::before {
+    content: "";
+
+    position: absolute;
+    top: 7%;
+    left: 8%;
+
+    width: 280px;
+    height: 280px;
+
+    border: 1px solid rgba(201, 154, 91, 0.25);
+    border-radius: 50%;
+}
+
+
+.login-page::after {
+    content: "";
+
+    position: absolute;
+    right: 7%;
+    bottom: 7%;
+
+    width: 370px;
+    height: 370px;
+
+    border: 1px solid rgba(201, 154, 91, 0.18);
+    border-radius: 50%;
+}
+
+
+/* =========================================
+   КІРУ КАРТОЧКАСЫ
+========================================= */
+
+.login-card {
+    position: relative;
+    z-index: 2;
+
+    width: min(470px, 100%);
+    padding: 42px;
+
+    background-color: rgba(255, 248, 242, 0.97);
+
+    border: 1px solid rgba(201, 154, 91, 0.7);
+    border-radius: 12px;
+
+    box-shadow: 0 30px 90px rgba(0, 0, 0, 0.35);
+
+    backdrop-filter: blur(15px);
+}
+
+
+.login-card::before {
+    content: "";
+
+    position: absolute;
+    inset: 12px;
+
+    border: 1px solid rgba(201, 154, 91, 0.25);
+    border-radius: 8px;
+
+    pointer-events: none;
+}
+
+
+.login-card > * {
+    position: relative;
+    z-index: 2;
+}
+
+
+/* =========================================
+   ЛОГОТИП
+========================================= */
+
+.login-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+
+    margin-bottom: 35px;
+}
+
+
+.login-logo > span {
+    width: 62px;
+    height: 62px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    background-color: var(--main-color);
+    color: var(--white-color);
+
+    border: 1px solid var(--gold-color);
+    border-radius: 50%;
+
+    font-family: var(--title-font);
+    font-size: 28px;
+    font-weight: 700;
+}
+
+
+.login-logo strong {
+    display: block;
+
+    color: var(--main-color);
+
+    font-family: var(--title-font);
+    font-size: 21px;
+    line-height: 1.1;
+    letter-spacing: 1px;
+}
+
+
+.login-logo small {
+    display: block;
+
+    margin-top: 5px;
+
+    color: var(--gold-color);
+
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+
+/* =========================================
+   ТАҚЫРЫП
+========================================= */
+
+.login-title {
+    margin-bottom: 30px;
+
+    text-align: center;
+}
+
+
+.login-title > p {
+    margin-bottom: 9px;
+
+    color: var(--gold-color);
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+
+.login-title h1 {
+    margin-bottom: 10px;
+
+    color: var(--main-color);
+
+    font-family: var(--title-font);
+    font-size: 39px;
+    line-height: 1.05;
+}
+
+
+.login-title span {
+    color: var(--gray-color);
+
+    font-size: 12px;
+}
+
+
+/* =========================================
+   КІРУ ФОРМАСЫ
+========================================= */
+
+.login-form-group {
+    margin-bottom: 20px;
+}
+
+
+.login-form-group label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: var(--main-color);
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+
+.login-form-group input {
+    width: 100%;
+    min-height: 52px;
+
+    padding: 0 15px;
+
+    background-color: var(--white-color);
+    color: var(--text-color);
+
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+
+    outline: none;
+
+    transition:
+        border-color var(--transition),
+        box-shadow var(--transition);
+}
+
+
+.login-form-group input::placeholder {
+    color: #aa9b9b;
+}
+
+
+.login-form-group input:focus {
+    border-color: var(--gold-color);
+
+    box-shadow:
+        0 0 0 3px rgba(201, 154, 91, 0.14);
+}
+
+
+/* =========================================
+   ҚҰПИЯСӨЗ
+========================================= */
+
+.password-wrapper {
+    position: relative;
+}
+
+
+.password-wrapper input {
+    padding-right: 55px;
+}
+
+
+.password-wrapper button {
+    position: absolute;
+    top: 50%;
+    right: 8px;
+
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: transparent;
+    color: var(--main-color);
+
+    border-radius: 50%;
+
+    font-size: 18px;
+
+    transform: translateY(-50%);
+
+    transition:
+        background-color var(--transition),
+        color var(--transition);
+}
+
+
+.password-wrapper button:hover {
+    background-color: var(--cream-color);
+}
+
+
+/* =========================================
+   ҚАТЕ ХАБАРЛАМАСЫ
+========================================= */
+
+.login-error {
+    display: none;
+
+    margin: -5px 0 18px;
+    padding: 11px 13px;
+
+    background-color: rgba(181, 58, 58, 0.1);
+    color: #b53a3a;
+
+    border: 1px solid rgba(181, 58, 58, 0.2);
+    border-radius: 5px;
+
+    font-size: 11px;
+    font-weight: 600;
+    text-align: center;
+}
+
+
+.login-error.show {
+    display: block;
+}
+
+
+/* =========================================
+   КІРУ БАТЫРМАСЫ
+========================================= */
+
+.login-submit-button {
+    width: 100%;
+    min-height: 53px;
+
+    background-color: var(--main-color);
+    color: var(--white-color);
+
+    border: 1px solid var(--main-color);
+    border-radius: 6px;
+
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+
+    transition:
+        background-color var(--transition),
+        transform var(--transition),
+        box-shadow var(--transition);
+}
+
+
+.login-submit-button:hover {
+    background-color: var(--dark-color);
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 12px 25px rgba(63, 13, 19, 0.2);
+}
+
+
+/* =========================================
+   САЙТҚА ҚАЙТУ
+========================================= */
+
+.back-to-site {
+    display: block;
+
+    margin-top: 23px;
+
+    color: var(--gray-color);
+
+    font-size: 11px;
+    font-weight: 600;
+    text-align: center;
+
+    transition: color var(--transition);
+}
+
+
+.back-to-site:hover {
+    color: var(--main-color);
+}
+
+
+/* =========================================
+   ТЕЛЕФОНҒА АРНАЛҒАН АДАПТИВ
+========================================= */
+
+@media (max-width: 520px) {
+
+    .login-page {
+        padding: 20px 14px;
+    }
+
+    .login-card {
+        padding: 35px 23px;
+    }
+
+    .login-logo > span {
+        width: 54px;
+        height: 54px;
+
+        font-size: 24px;
+    }
+
+    .login-logo strong {
+        font-size: 17px;
+    }
+
+    .login-title h1 {
+        font-size: 34px;
+    }
+
+    .login-page::before,
+    .login-page::after {
+        display: none;
+    }
+}
